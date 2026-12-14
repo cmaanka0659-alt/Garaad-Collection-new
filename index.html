@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b91">
+  <title>Garaad Collection</title>
+  <link rel="icon" type="image/png" href="assets/garaad-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="assets/garaad-logo.png" alt="Garaad Collection" class="brand-logo">
+    <div><h1>Garaad Collection</h1><p>Ururinta Lacagta</p></div>
+    <button id="loginOpen" class="btn btn-light">Admin Login</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div><span class="eyebrow">NIDAAMKA BIXINTA BIL KASTA</span><h2>Diiwaanka lacag uruurinta</h2>
+      <p>Dooro bisha si aad u aragto xaaladda lacag-bixinta.</p></div>
+      <div class="month-box"><label for="monthSelect">Bisha</label><select id="monthSelect"></select></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Wadarta la bixiyey</span><strong id="paidTotal">$0</strong></article>
+      <article class="stat"><span>Wadarta la sugayo</span><strong id="dueTotal">$0</strong></article>
+      <article class="stat"><span>Dadka bixiyey</span><strong id="paidCount">0 / 9</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h3>Liiska 9-ka qof</h3><p>Qof kasta bishii waxaa laga rabaa $10.</p></div><span id="roleBadge" class="badge">Daawasho</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Magaca</th><th>Wadarta lagu leeyahay</th><th>Xaaladda bishan</th><th>Lacagta bishan</th><th></th></tr></thead>
+          <tbody id="peopleRows"><tr><td colspan="5" class="muted">Xogta ayaa la soo rarayaa...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Dadweynuhu way arki karaan diiwaanka. Kaliya Admin-ka ayaa wax ka beddeli kara.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Garaad Collection</footer>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" class="dialog-card">
+      <button type="button" id="loginClose" class="close" aria-label="Xir">×</button>
+      <h2>Admin Login</h2><p>Geli email-ka iyo password-ka Admin-ka.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error"></p>
+      <button class="btn btn-primary" type="submit">Gal</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
