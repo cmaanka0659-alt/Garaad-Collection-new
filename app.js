@@ -47,30 +47,35 @@ async function loadRecords(){
   if(stopListening)stopListening();
   stopListening=onSnapshot(collection(db,"collections"),snap=>{
     records.clear();snap.forEach(d=>records.set(d.id,d.data()));render();
-  },err=>{console.error(err);$("peopleRows").innerHTML='<tr><td colspan="5" class="muted">Xogta lama soo rari karin. Hubi Firestore Rules iyo internet-ka.</td></tr>';});
+  },err=>{console.error(err);$("peopleRows").innerHTML='<p class="loading">Xogta lama soo rari karin. Hubi Firestore Rules iyo internet-ka.</p>';});
 }
 function render(){
-  const monthKey=String(selectedMonth), currentPaid=0;let paidTotal=0,dueTotal=0,paidCount=0;
+  const monthKey=String(selectedMonth);let paidTotal=0,dueTotal=0,paidCount=0,grandTotal=0;
   $("peopleRows").innerHTML="";
   PEOPLE.forEach(([id,name])=>{
     const data=records.get(id)||{}, payments=data.payments||{};
-    let owedMonths=0;
-    for(let i=0;i<=selectedMonth;i++)if(payments[String(i)]!=="paid")owedMonths++;
+    let owedMonths=0, paidMonths=0;
+    for(let i=0;i<=selectedMonth;i++){if(payments[String(i)]==="paid")paidMonths++;else owedMonths++;}
     const due=owedMonths*10, paid=payments[monthKey]==="paid";
     if(paid){paidTotal+=10;paidCount++;}
-    dueTotal+=due;
-    const tr=document.createElement("tr");
-    const tdName=document.createElement("td");tdName.textContent=name;tdName.dataset.label="Magaca";
-    const tdDue=document.createElement("td");tdDue.textContent="$"+due.toFixed(2);tdDue.dataset.label="Wadarta lagu leeyahay";
-    const tdStatus=document.createElement("td");tdStatus.dataset.label="Xaaladda bishan";tdStatus.className="status "+(paid?"paid":"unpaid");tdStatus.textContent=paid?"La bixiyey ✅":"Lama bixin ❔";
-    const tdAmount=document.createElement("td");tdAmount.textContent=paid?"$10.00":"$0.00";tdAmount.dataset.label="Lacagta bishan";
-    const tdAction=document.createElement("td");tdAction.dataset.label="Maamulka";
-    if(isAdmin){const b=document.createElement("button");b.className="btn btn-small "+(paid?"btn-unpay":"btn-pay");b.textContent=paid?"Ka celi":"Calaamadee la bixiyey";b.onclick=()=>setPayment(id,name,!paid);tdAction.append(b);}
-    tr.append(tdName,tdDue,tdStatus,tdAmount,tdAction);$("peopleRows").append(tr);
+    dueTotal+=due;grandTotal+=paidMonths*10;
+    const card=document.createElement("article");card.className="person-card";
+    const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=name.trim().charAt(0).toUpperCase();
+    const info=document.createElement("div");info.className="person-info";
+    const title=document.createElement("strong");title.textContent=name;
+    const sub=document.createElement("small");sub.textContent=paid?"Bixinta bishan waa la qabtay":"Xubin";
+    info.append(title,sub);
+    const status=document.createElement("span");status.className="status-pill "+(paid?"paid":"unpaid");status.textContent=paid?"✓ Bixiyay":"◷ La sugayo";
+    const amount=document.createElement("span");amount.className="person-amount";amount.textContent="$"+due.toFixed(0);
+    card.append(avatar,info,status,amount);
+    if(isAdmin){const b=document.createElement("button");b.className="person-action "+(paid?"undo":"");b.textContent=paid?"Ka celi":"Bixi";b.onclick=()=>setPayment(id,name,!paid);card.append(b);}
+    $("peopleRows").append(card);
   });
-  $("paidTotal").textContent="$"+paidTotal.toFixed(2);
-  $("dueTotal").textContent="$"+dueTotal.toFixed(2);
-  $("paidCount").textContent=paidCount+" / 9";
+  $("paidTotal").textContent="$"+paidTotal.toFixed(0);
+  $("grandTotal").textContent="$"+grandTotal.toFixed(0);
+  $("dueTotal").textContent="$90";
+  $("unpaidTotal").textContent="$"+dueTotal.toFixed(0);
+  $("monthExpected").textContent="$90";
 }
 async function setPayment(id,name,paid){
   try{

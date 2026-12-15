@@ -22,6 +22,3 @@ IMPORTANT:
 
 To publish:
 Upload all files preserving the assets folder to your GitHub repository, then connect the repository to a static website host (for example Firebase Hosting or GitHub Pages).
-
-
-Nooca Mobile Fit: style.css iyo app.js waa la hagaajiyey si jadwalku telefoonka ugu muuqdo kaarar qof-qof ah, qoraalladuna aysan u go'in.
