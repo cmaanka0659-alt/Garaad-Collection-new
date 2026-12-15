@@ -60,11 +60,11 @@ function render(){
     if(paid){paidTotal+=10;paidCount++;}
     dueTotal+=due;
     const tr=document.createElement("tr");
-    const tdName=document.createElement("td");tdName.textContent=name;
-    const tdDue=document.createElement("td");tdDue.textContent="$"+due.toFixed(2);
-    const tdStatus=document.createElement("td");tdStatus.className="status "+(paid?"paid":"unpaid");tdStatus.textContent=paid?"La bixiyey ✅":"Lama bixin ❔";
-    const tdAmount=document.createElement("td");tdAmount.textContent=paid?"$10.00":"$0.00";
-    const tdAction=document.createElement("td");
+    const tdName=document.createElement("td");tdName.textContent=name;tdName.dataset.label="Magaca";
+    const tdDue=document.createElement("td");tdDue.textContent="$"+due.toFixed(2);tdDue.dataset.label="Wadarta lagu leeyahay";
+    const tdStatus=document.createElement("td");tdStatus.dataset.label="Xaaladda bishan";tdStatus.className="status "+(paid?"paid":"unpaid");tdStatus.textContent=paid?"La bixiyey ✅":"Lama bixin ❔";
+    const tdAmount=document.createElement("td");tdAmount.textContent=paid?"$10.00":"$0.00";tdAmount.dataset.label="Lacagta bishan";
+    const tdAction=document.createElement("td");tdAction.dataset.label="Maamulka";
     if(isAdmin){const b=document.createElement("button");b.className="btn btn-small "+(paid?"btn-unpay":"btn-pay");b.textContent=paid?"Ka celi":"Calaamadee la bixiyey";b.onclick=()=>setPayment(id,name,!paid);tdAction.append(b);}
     tr.append(tdName,tdDue,tdStatus,tdAmount,tdAction);$("peopleRows").append(tr);
   });
