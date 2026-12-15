@@ -28,7 +28,6 @@ const MONTHS = ["December 2026","January 2027","February 2027","March 2027","Apr
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let isAdmin = false, records = new Map(), selectedMonth = 0, stopListening = null;
-$("year").textContent = new Date().getFullYear();
 MONTHS.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m;$("monthSelect").append(o)});
 $("monthSelect").addEventListener("change",e=>{selectedMonth=Number(e.target.value);render()});
 $("loginOpen").onclick=()=>{if(isAdmin){signOut(auth);return} $("loginDialog").showModal()};
@@ -47,7 +46,7 @@ async function loadRecords(){
   if(stopListening)stopListening();
   stopListening=onSnapshot(collection(db,"collections"),snap=>{
     records.clear();snap.forEach(d=>records.set(d.id,d.data()));render();
-  },err=>{console.error(err);$("peopleRows").innerHTML='<p class="loading">Xogta lama soo rari karin. Hubi Firestore Rules iyo internet-ka.</p>';});
+  },err=>{console.error("Firestore listener error:",err);render();toast("Xogta lama soo xiriirin. Hubi internet-ka iyo Firestore Rules.");});
 }
 function render(){
   const monthKey=String(selectedMonth);let paidTotal=0,dueTotal=0,paidCount=0,grandTotal=0;

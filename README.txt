@@ -1,24 +1,18 @@
-GARAAD COLLECTION — Website files
+GARAAD COLLECTION - PHONE DESIGN + FUNCTION FIX
 
-Files:
-- index.html: main page
-- style.css: design
-- app.js: Firebase connection and payment tracking
-- assets/garaad-logo.png: app and website logo
-- firestore.rules: Firestore security rules
+This package keeps the reference-style mobile layout and fixes a JavaScript startup error that prevented the member list and payment controls from loading.
 
-Firebase project:
-- Project ID: garaad-collection
-- Collection: collections
-- Admin UID configured in app.js: GcPv4sY2oOPdrC5lpsPb4B121bq2
+Files to upload to the ROOT of the existing GitHub repository:
+- index.html
+- style.css
+- app.js
+- firestore.rules
 
 IMPORTANT:
-1. These files are prepared for the existing Firebase project.
-2. Admin must sign in using the Firebase Authentication email/password account whose UID matches the configured Admin UID.
-3. Public visitors can read all records. Anyone with the website link can view the names and payment status.
-4. Do not share the Admin password.
-5. The app starts with December 2026 and $10 per person per month. It calculates unpaid months cumulatively.
-6. Firebase Firestore rules must match firestore.rules.
+1. Extract this ZIP.
+2. Upload/replace these four files in the ROOT of the existing repository (not inside a new folder).
+3. Commit the changes.
+4. Open the published website and refresh it. If an old version remains, close the tab and reopen the link.
 
-To publish:
-Upload all files preserving the assets folder to your GitHub repository, then connect the repository to a static website host (for example Firebase Hosting or GitHub Pages).
+Firebase project configuration and the configured Admin UID are retained in app.js.
+The app displays the nine configured members even when their payment records are empty. Payment updates still require the configured Admin account and the Firestore rules.
