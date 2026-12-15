@@ -6,9 +6,9 @@ import {
   getFirestore, collection, doc, setDoc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// Garaad Collection New — Firebase project: garaad-collection-new
+// Garaad Collection New — Firebase project configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCKH1XeShmge07_AQMHAmSs0RgsIdXAW2",
+  apiKey: "AIzaSyCKH1XeShmge07_AQMHAmSs0RgsIdXAW2A",
   authDomain: "garaad-collection-new.firebaseapp.com",
   projectId: "garaad-collection-new",
   storageBucket: "garaad-collection-new.firebasestorage.app",
@@ -17,7 +17,7 @@ const firebaseConfig = {
   measurementId: "G-V7J0HSM1T0"
 };
 
-// UID-ga Admin-ka ee mashruuca cusub
+// UID of the Admin account in the new Firebase project
 const ADMIN_UID = "5Pur9yw4b8Xu0cyECXfXFIcmq6c2";
 
 const PEOPLE = [
@@ -49,64 +49,54 @@ let records = new Map();
 let selectedMonth = 0;
 let stopListening = null;
 
-$("year").textContent = new Date().getFullYear();
-
 MONTHS.forEach((month, index) => {
   const option = document.createElement("option");
   option.value = index;
   option.textContent = month;
   $("monthSelect").append(option);
 });
-
+$("monthSelect").value = "0";
 $("monthSelect").addEventListener("change", event => {
   selectedMonth = Number(event.target.value);
   render();
 });
 
-$("loginOpen").addEventListener("click", async () => {
+$("loginOpen").addEventListener("click", () => {
   if (isAdmin) {
-    try { await signOut(auth); }
-    catch (error) { console.error(error); toast("Ka bixitaanku ma suurtagelin."); }
-    return;
+    signOut(auth);
+  } else {
+    $("loginDialog").showModal();
   }
-  $("loginDialog").showModal();
 });
-
 $("loginClose").addEventListener("click", () => $("loginDialog").close());
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   $("loginError").textContent = "";
-  const email = $("email").value.trim();
-  const password = $("password").value;
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
   } catch (error) {
-    console.error("Login error:", error);
-    $("loginError").textContent =
-      "Gelitaanku ma guulaysan. Hubi email-ka iyo password-ka Admin-ka.";
+    console.error(error);
+    $("loginError").textContent = "Gelitaanku ma guulaysan. Hubi email-ka iyo password-ka.";
   }
 });
 
 onAuthStateChanged(auth, async user => {
-  isAdmin = Boolean(user && user.uid === ADMIN_UID);
-
+  isAdmin = !!user && user.uid === ADMIN_UID;
   $("roleBadge").textContent = isAdmin ? "Admin" : "Daawasho";
   $("roleBadge").classList.toggle("admin", isAdmin);
-  $("loginOpen").textContent = isAdmin ? "Ka bax" : "Admin Login";
+  $("loginOpen").textContent = isAdmin ? "↪" : "⚙";
 
   if (user && !isAdmin) {
     await signOut(auth);
-    toast("Akoonkan ma laha oggolaanshaha Admin-ka.");
+    showToast("Akoonkan ma laha oggolaanshaha Admin.");
   }
-
   if (isAdmin) $("loginDialog").close();
-  render();
+  startListening();
 });
 
-function loadRecords() {
+function startListening() {
   if (stopListening) stopListening();
-
   stopListening = onSnapshot(
     collection(db, "collections"),
     snapshot => {
@@ -115,109 +105,131 @@ function loadRecords() {
       render();
     },
     error => {
-      console.error("Firestore error:", error);
+      console.error(error);
       $("peopleRows").innerHTML =
-        '<tr><td colspan="5" class="muted">Xogta lama soo xiriirin. Hubi internet-ka iyo Firestore Rules.</td></tr>';
-      toast("Xiriirka xogta Firebase wuu fashilmay.");
+        '<p class="loading">Xogta lama soo rari karin. Hubi Firestore Rules iyo internet-ka.</p>';
     }
   );
 }
-loadRecords();
-
-function addCell(row, label, value, className = "") {
-  const cell = document.createElement("td");
-  cell.dataset.label = label;
-  cell.textContent = value;
-  if (className) cell.className = className;
-  row.append(cell);
-  return cell;
-}
 
 function render() {
-  if (!$("peopleRows")) return;
-
-  let paidTotal = 0;
-  let dueTotal = 0;
+  const monthKey = String(selectedMonth);
+  let paidThisMonth = 0;
+  let currentMonthDue = 0;
   let paidCount = 0;
+  let allTimePaid = 0;
+  let allTimeOwed = 0;
+
   $("peopleRows").innerHTML = "";
 
   PEOPLE.forEach(([id, name]) => {
     const data = records.get(id) || {};
     const payments = data.payments || {};
-    let owedMonths = 0;
+    let unpaidMonths = 0;
+    let paidMonths = 0;
 
     for (let month = 0; month <= selectedMonth; month++) {
-      if (payments[String(month)] !== "paid") owedMonths++;
+      if (payments[String(month)] === "paid") paidMonths++;
+      else unpaidMonths++;
     }
 
-    const due = owedMonths * 10;
-    const paidThisMonth = payments[String(selectedMonth)] === "paid";
+    const isPaid = payments[monthKey] === "paid";
+    const outstanding = unpaidMonths * 10;
+    allTimePaid += paidMonths * 10;
+    allTimeOwed += outstanding;
 
-    if (paidThisMonth) {
-      paidTotal += 10;
+    if (isPaid) {
+      paidThisMonth += 10;
       paidCount++;
+    } else {
+      currentMonthDue += 10;
     }
-    dueTotal += due;
 
-    const row = document.createElement("tr");
-    addCell(row, "Magaca", name, "name-cell");
-    addCell(row, "Wadarta lagu leeyahay", "$" + due.toFixed(2));
-    addCell(
-      row,
-      "Xaaladda bishan",
-      paidThisMonth ? "La bixiyey ✅" : "Lama bixin ❔",
-      "status " + (paidThisMonth ? "paid" : "unpaid")
-    );
-    addCell(row, "Lacagta bishan", paidThisMonth ? "$10.00" : "$0.00");
+    const card = document.createElement("article");
+    card.className = "person-card";
 
-    const actionCell = document.createElement("td");
-    actionCell.dataset.label = "Ficil";
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = name.trim().charAt(0).toUpperCase();
+
+    const info = document.createElement("div");
+    info.className = "person-info";
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const sub = document.createElement("small");
+    sub.textContent = "Lacagta bishii: $10";
+    info.append(title, sub);
+
+    const status = document.createElement("span");
+    status.className = "status-pill " + (isPaid ? "paid" : "unpaid");
+    status.textContent = isPaid ? "La bixiyey ✅" : "Lama bixin ❔";
+
+    const amount = document.createElement("span");
+    amount.className = "person-amount";
+    amount.textContent = "$" + outstanding.toFixed(0);
+    amount.setAttribute("aria-label", "Haraaga qofkan");
+
+    card.append(avatar, info, status, amount);
+
     if (isAdmin) {
       const button = document.createElement("button");
+      button.className = "person-action " + (isPaid ? "undo" : "");
       button.type = "button";
-      button.className = "btn btn-small " + (paidThisMonth ? "btn-unpay" : "btn-pay");
-      button.textContent = paidThisMonth ? "Ka celi" : "Calaamadee la bixiyey";
-      button.addEventListener("click", () => setPayment(id, name, !paidThisMonth));
-      actionCell.append(button);
-    } else {
-      actionCell.textContent = "—";
+      button.textContent = isPaid ? "Ka celi" : "Bixi";
+      button.addEventListener("click", () => setPayment(id, name, !isPaid));
+      card.append(button);
     }
-    row.append(actionCell);
-    $("peopleRows").append(row);
+    $("peopleRows").append(card);
   });
 
-  $("paidTotal").textContent = "$" + paidTotal.toFixed(2);
-  $("dueTotal").textContent = "$" + dueTotal.toFixed(2);
-  $("paidCount").textContent = paidCount + " / 9";
+  $("paidTotal").textContent = "$" + paidThisMonth.toFixed(0);
+  $("monthExpected").textContent = "$90";
+  $("grandTotal").textContent = "$" + allTimePaid.toFixed(0);
+  $("dueTotal").textContent = "$" + currentMonthDue.toFixed(0);
+  $("unpaidTotal").textContent = "$" + allTimeOwed.toFixed(0);
+
+  // Keep the count visible in the small dashboard summary.
+  const summaryFoot = document.querySelector(".summary-foot");
+  if (summaryFoot) summaryFoot.textContent =
+    "Bixiyey bishan: " + paidCount + " / 9 · Kaydka wadaagga ah ee kooxda";
 }
 
 async function setPayment(id, name, paid) {
-  if (!isAdmin) {
-    toast("Kaliya Admin-ka ayaa wax ka beddeli kara.");
-    return;
-  }
-
   try {
-    const old = records.get(id) || { name, payments: {} };
-    const payments = { ...(old.payments || {}) };
-
+    const previous = records.get(id) || { name, payments: {} };
+    const payments = { ...(previous.payments || {}) };
     if (paid) payments[String(selectedMonth)] = "paid";
     else delete payments[String(selectedMonth)];
 
     await setDoc(doc(db, "collections", id), { name, payments }, { merge: true });
-    toast(paid
-      ? name + " waa la calaamadeeyey inuu bixiyey."
-      : "Calaamadda lacag-bixinta waa laga noqday."
-    );
+    showToast(paid ? name + " waa la diiwaangeliyey." : "Bixinta waa laga noqday.");
   } catch (error) {
-    console.error("Payment update error:", error);
-    toast("Waxba lama beddelin. Hubi Admin-ka iyo Firestore Rules.");
+    console.error(error);
+    showToast("Waxba lama beddelin. Hubi inaad Admin tahay.");
   }
 }
 
-function toast(message) {
+function showToast(message) {
   $("toast").textContent = message;
   $("toast").style.display = "block";
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => $("toast").style.display = "none", 2800);
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => {
+    $("toast").style.display = "none";
+  }, 2800);
 }
+
+// Navigation buttons scroll to the matching area; sections not yet available return to the list.
+$("goPeople").addEventListener("click", () =>
+  $("peopleSection").scrollIntoView({ behavior: "smooth" }));
+$("navPeople").addEventListener("click", () =>
+  $("peopleSection").scrollIntoView({ behavior: "smooth" }));
+$("historyBtn").addEventListener("click", () =>
+  $("peopleSection").scrollIntoView({ behavior: "smooth" }));
+$("navHistory").addEventListener("click", () =>
+  $("peopleSection").scrollIntoView({ behavior: "smooth" }));
+$("navHome").addEventListener("click", () =>
+  window.scrollTo({ top: 0, behavior: "smooth" }));
+$("navAlerts").addEventListener("click", () =>
+  showToast("Ogeysiisyada bixinta waxaa laga arki karaa liiska xubnaha."));
+$("navProfile").addEventListener("click", () =>
+  showToast(isAdmin ? "Waxaad ku jirtaa Admin." : "Waxaad ku jirtaa daawasho."));

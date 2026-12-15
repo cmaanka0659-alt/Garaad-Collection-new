@@ -1,31 +1,30 @@
-GARAAD COLLECTION NEW — FILES LA SAXAY
+GARAAD COLLECTION — GREEN DESIGN / NEW FIREBASE
 
-Mashruuca Firebase ee faylashan ku xiran:
-- Project name: Garaad Collection New
-- Project ID: garaad-collection-new
-- Authentication: Email/Password
-- Firestore collection: collections
-- Admin UID: 5Pur9yw4b8Xu0cyECXfXFIcmq6c2
+This package uses the approved green Garaad Collection dashboard layout.
 
-Faylasha:
+Firebase project:
+- garaad-collection-new
+
+Included:
 - index.html
 - style.css
 - app.js
 - firestore.rules
-- assets/garaad-logo.png
 
-Waxyaabaha la saxay:
-- Firebase config waxaa loo beddelay mashruuca garaad-collection-new.
-- Admin UID-ga cusub waxaa lagu qoray app.js iyo firestore.rules.
-- Mobile-ka waxaa loo habeeyey in safafka dadka ay noqdaan kaarar si qoraalku uusan u go'in.
-- Badhanka Admin Login iyo badhamada lacag-bixinta ayaa ku shaqaynaya JavaScript-ka app.js.
-- 9-ka qof, $10 qofkiiba, iyo bilowga December 2026 waa la hayey.
+Features:
+- 9 members, $10 monthly each, starting December 2026.
+- Paid status: La bixiyey ✅
+- Unpaid status: Lama bixin ❔
+- Unpaid monthly amounts carry forward.
+- Public read-only access; only the configured Admin UID can change records.
+- Responsive mobile layout with fixed bottom navigation.
 
-MUHIIM:
-1. GitHub repository-ga ku beddel faylashan: index.html, style.css, app.js, firestore.rules.
-2. Sidoo kale ku beddel assets/garaad-logo.png adigoo ilaalinaya galka assets.
-3. Firebase Console > Firestore Database > Rules: ku dheji waxa ku jira firestore.rules kadibna Publish.
-4. Firebase Authentication > Users: hubi in UID-ga Admin-ka uu yahay kan kore. Haddii uusan la mid ahayn, app-ku Admin kuu aqoonsan maayo.
-5. Ha wadaagin password-ka Admin-ka.
+IMPORTANT:
+1. Upload these files to the ROOT of the existing GitHub repository and replace the old files.
+2. In Firebase Console > Firestore Database > Rules, paste firestore.rules and Publish.
+3. Ensure the Admin account in Firebase Authentication has this UID:
+   5Pur9yw4b8Xu0cyECXfXFIcmq6c2
+4. Firebase Authentication must have Email/Password enabled.
+5. The website is not verified live until it is deployed and tested in the browser.
 
-Dadka link-ga haysta waxay arki karaan xogta; kaliya UID-ga Admin-ka ayaa wax ka beddeli kara.
+Do not share your Admin password with anyone.
