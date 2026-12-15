@@ -48,6 +48,7 @@ let isAdmin = false;
 let records = new Map();
 let selectedMonth = 0;
 let stopListening = null;
+let photoTarget = null;
 
 MONTHS.forEach((month, index) => {
   const option = document.createElement("option");
@@ -151,6 +152,28 @@ function render() {
     const avatar = document.createElement("div");
     avatar.className = "avatar";
     avatar.textContent = name.trim().charAt(0).toUpperCase();
+    const photoData = data.photoData || "";
+    if (photoData) {
+      avatar.textContent = "";
+      const photo = document.createElement("img");
+      photo.src = photoData;
+      photo.alt = "Sawirka " + name;
+      photo.className = "profile-photo";
+      avatar.append(photo);
+    }
+    if (isAdmin) {
+      avatar.classList.add("avatar-editable");
+      avatar.title = "Taabo si aad sawirka u beddesho";
+      avatar.setAttribute("role", "button");
+      avatar.setAttribute("tabindex", "0");
+      avatar.addEventListener("click", () => chooseProfilePhoto(id, name));
+      avatar.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          chooseProfilePhoto(id, name);
+        }
+      });
+    }
 
     const info = document.createElement("div");
     info.className = "person-info";
@@ -216,6 +239,64 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => {
     $("toast").style.display = "none";
   }, 2800);
+}
+
+
+
+// Admin can choose a member photo from the phone gallery.
+function chooseProfilePhoto(id, name) {
+  if (!isAdmin) return;
+  photoTarget = { id, name };
+  $("profilePhotoInput").value = "";
+  $("profilePhotoInput").click();
+}
+
+$("profilePhotoInput").addEventListener("change", async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file || !photoTarget) return;
+  if (!file.type.startsWith("image/")) {
+    showToast("Fadlan dooro sawir.");
+    return;
+  }
+  try {
+    const compressedPhoto = await resizePhoto(file);
+    const { id, name } = photoTarget;
+    const previous = records.get(id) || { name, payments: {} };
+    await setDoc(doc(db, "collections", id), {
+      name,
+      photoData: compressedPhoto
+    }, { merge: true });
+    showToast("Sawirka " + name + " waa la kaydiyey.");
+  } catch (error) {
+    console.error("Profile photo error:", error);
+    showToast("Sawirka lama kaydin. Isku day sawir ka yar.");
+  } finally {
+    photoTarget = null;
+  }
+});
+
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    image.onload = () => {
+      const size = 320;
+      const scale = Math.min(1, size / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(objectUrl);
+      // Small JPEG data is stored on that member's Firestore record.
+      resolve(canvas.toDataURL("image/jpeg", 0.72));
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Sawirka lama akhrin karin"));
+    };
+    image.src = objectUrl;
+  });
 }
 
 // Navigation buttons scroll to the matching area; sections not yet available return to the list.

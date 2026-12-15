@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#087653">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Garaad Collection</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="appbar">
-    <div class="app-icon" aria-hidden="true">♧</div>
+    <div class="app-icon" aria-hidden="true"><img src="icon-192.png" alt=""></div>
     <div class="app-title"><h1>Garaad Collection</h1><p>9 Qof · Uruurinta Lacagta</p></div>
     <button class="icon-btn" type="button" aria-label="Ogeysiisyo" id="navAlerts">♧</button>
     <button class="icon-btn" type="button" aria-label="Admin login" id="loginOpen">⚙</button>
@@ -62,6 +65,7 @@
       <button class="submit-btn" type="submit">Gal</button>
     </form>
   </dialog>
+  <input id="profilePhotoInput" type="file" accept="image/*" hidden>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
   <script>
