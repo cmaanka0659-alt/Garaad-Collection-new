@@ -2,55 +2,45 @@
 <html lang="so">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b91">
   <title>Garaad Collection</title>
+  <link rel="icon" type="image/png" href="assets/garaad-logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="appbar">
-    <div class="app-icon" aria-hidden="true">♧</div>
-    <div class="app-title"><h1>Garaad Collection</h1><p>9 Qof · Uruurinta Lacagta</p></div>
-    <button class="icon-btn" type="button" aria-label="Ogeysiis">♧</button>
-    <button class="icon-btn" type="button" aria-label="Admin login" id="loginOpen">⚙</button>
+  <header class="topbar">
+    <img src="assets/garaad-logo.png" alt="Garaad Collection" class="brand-logo">
+    <div><h1>Garaad Collection</h1><p>Ururinta Lacagta</p></div>
+    <button id="loginOpen" class="btn btn-light">Admin Login</button>
   </header>
 
-  <main class="screen">
-    <section class="hero">
-      <div class="hero-top"><span>Wadarta Uruurinta</span><span class="info">ⓘ</span></div>
-      <strong id="paidTotal">$0</strong>
-      <p>Uruurinta Bishan (9 × $10) · <b id="monthExpected">$90</b></p>
-      <div class="hero-actions">
-        <button type="button" class="action-primary" id="goPeople">＋ &nbsp; Liiska Dadka</button>
-        <button type="button" class="action-secondary" id="historyBtn">◴ &nbsp; La soco Bixinta</button>
-      </div>
-      <div class="month-line"><label for="monthSelect">Bishaan:</label><select id="monthSelect"></select><span>• Kaydka Guud ee Kooxda</span></div>
+  <main class="container">
+    <section class="intro">
+      <div><span class="eyebrow">NIDAAMKA BIXINTA BIL KASTA</span><h2>Diiwaanka lacag uruurinta</h2>
+      <p>Dooro bisha si aad u aragto xaaladda lacag-bixinta.</p></div>
+      <div class="month-box"><label for="monthSelect">Bisha</label><select id="monthSelect"></select></div>
     </section>
 
-    <section class="summary-card">
-      <h2>Xogta Kaydka Guud</h2>
-      <div class="summary-grid">
-        <div class="summary-item"><span class="summary-icon wallet">▣</span><div><small>Wadarta Guud</small><b id="grandTotal">$0</b></div></div>
-        <div class="summary-item"><span class="summary-icon calendar">▦</span><div><small>Uruurinta Bishan</small><b id="dueTotal">$90</b></div></div>
-        <div class="summary-item"><span class="summary-icon unpaid-icon">↗</span><div><small>La Sugayo</small><b id="unpaidTotal">$0</b></div></div>
-      </div>
-      <p class="summary-foot">Ujeeddada: Kaydka wadaagga ah ee kooxda</p>
+    <section class="stats">
+      <article class="stat"><span>Wadarta la bixiyey</span><strong id="paidTotal">$0</strong></article>
+      <article class="stat"><span>Wadarta la sugayo</span><strong id="dueTotal">$0</strong></article>
+      <article class="stat"><span>Dadka bixiyey</span><strong id="paidCount">0 / 9</strong></article>
     </section>
 
-    <section class="people-section" id="peopleSection">
-      <div class="section-heading"><h2>Xubnaha & Heerka Bixinta</h2><span>(9 Xubnood)</span></div>
-      <div id="peopleRows" class="people-list"><p class="loading">Xogta ayaa la soo rarayaa...</p></div>
-      <p class="permission-note" id="roleBadge">Daawasho</p>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Liiska 9-ka qof</h3><p>Qof kasta bishii waxaa laga rabaa $10.</p></div><span id="roleBadge" class="badge">Daawasho</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Magaca</th><th>Wadarta lagu leeyahay</th><th>Xaaladda bishan</th><th>Lacagta bishan</th><th></th></tr></thead>
+          <tbody id="peopleRows"><tr><td colspan="5" class="muted">Xogta ayaa la soo rarayaa...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Dadweynuhu way arki karaan diiwaanka. Kaliya Admin-ka ayaa wax ka beddeli kara.</p>
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Navigation">
-    <button class="nav-item active" type="button" id="navHome"><span>▣</span><small>Sanduuqa</small></button>
-    <button class="nav-item" type="button" id="navPeople"><span>♧</span><small>Xubnaha</small></button>
-    <button class="nav-item" type="button" id="navHistory"><span>⇄</span><small>Dhaqdhaqaaq</small></button>
-    <button class="nav-item" type="button" id="navAlerts"><span>♧</span><small>Ogeysiisyo</small></button>
-    <button class="nav-item" type="button" id="navProfile"><span>♙</span><small>Profile</small></button>
-  </nav>
+  <footer>© <span id="year"></span> Garaad Collection</footer>
 
   <dialog id="loginDialog">
     <form id="loginForm" class="dialog-card">
@@ -59,17 +49,11 @@
       <label>Email<input id="email" type="email" autocomplete="username" required></label>
       <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
       <p id="loginError" class="error"></p>
-      <button class="submit-btn" type="submit">Gal</button>
+      <button class="btn btn-primary" type="submit">Gal</button>
     </form>
   </dialog>
+
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
-  <script>
-    document.getElementById('goPeople').onclick=()=>document.getElementById('peopleSection').scrollIntoView({behavior:'smooth'});
-    document.getElementById('navPeople').onclick=()=>document.getElementById('peopleSection').scrollIntoView({behavior:'smooth'});
-    document.getElementById('historyBtn').onclick=()=>document.getElementById('peopleSection').scrollIntoView({behavior:'smooth'});
-    document.getElementById('navHistory').onclick=()=>document.getElementById('peopleSection').scrollIntoView({behavior:'smooth'});
-    document.getElementById('navHome').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-  </script>
 </body>
 </html>

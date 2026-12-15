@@ -1,18 +1,31 @@
-GARAAD COLLECTION - PHONE DESIGN + FUNCTION FIX
+GARAAD COLLECTION NEW — FILES LA SAXAY
 
-This package keeps the reference-style mobile layout and fixes a JavaScript startup error that prevented the member list and payment controls from loading.
+Mashruuca Firebase ee faylashan ku xiran:
+- Project name: Garaad Collection New
+- Project ID: garaad-collection-new
+- Authentication: Email/Password
+- Firestore collection: collections
+- Admin UID: 5Pur9yw4b8Xu0cyECXfXFIcmq6c2
 
-Files to upload to the ROOT of the existing GitHub repository:
+Faylasha:
 - index.html
 - style.css
 - app.js
 - firestore.rules
+- assets/garaad-logo.png
 
-IMPORTANT:
-1. Extract this ZIP.
-2. Upload/replace these four files in the ROOT of the existing repository (not inside a new folder).
-3. Commit the changes.
-4. Open the published website and refresh it. If an old version remains, close the tab and reopen the link.
+Waxyaabaha la saxay:
+- Firebase config waxaa loo beddelay mashruuca garaad-collection-new.
+- Admin UID-ga cusub waxaa lagu qoray app.js iyo firestore.rules.
+- Mobile-ka waxaa loo habeeyey in safafka dadka ay noqdaan kaarar si qoraalku uusan u go'in.
+- Badhanka Admin Login iyo badhamada lacag-bixinta ayaa ku shaqaynaya JavaScript-ka app.js.
+- 9-ka qof, $10 qofkiiba, iyo bilowga December 2026 waa la hayey.
 
-Firebase project configuration and the configured Admin UID are retained in app.js.
-The app displays the nine configured members even when their payment records are empty. Payment updates still require the configured Admin account and the Firestore rules.
+MUHIIM:
+1. GitHub repository-ga ku beddel faylashan: index.html, style.css, app.js, firestore.rules.
+2. Sidoo kale ku beddel assets/garaad-logo.png adigoo ilaalinaya galka assets.
+3. Firebase Console > Firestore Database > Rules: ku dheji waxa ku jira firestore.rules kadibna Publish.
+4. Firebase Authentication > Users: hubi in UID-ga Admin-ka uu yahay kan kore. Haddii uusan la mid ahayn, app-ku Admin kuu aqoonsan maayo.
+5. Ha wadaagin password-ka Admin-ka.
+
+Dadka link-ga haysta waxay arki karaan xogta; kaliya UID-ga Admin-ka ayaa wax ka beddeli kara.

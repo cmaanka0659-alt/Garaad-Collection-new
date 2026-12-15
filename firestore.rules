@@ -3,8 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == "GcPv4sY2oOPdrC5lpsPb4B121bq2";
+        && request.auth.uid == "5Pur9yw4b8Xu0cyECXfXFIcmq6c2";
     }
+
     match /collections/{recordId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
