@@ -208,7 +208,8 @@ function render() {
   $("paidTotal").textContent = "$" + paidThisMonth.toFixed(0);
   $("monthExpected").textContent = "$90";
   $("grandTotal").textContent = "$" + allTimePaid.toFixed(0);
-  $("dueTotal").textContent = "$" + currentMonthDue.toFixed(0);
+  // The dashboard labels must reflect collected money vs. outstanding money.
+  $("dueTotal").textContent = "$" + paidThisMonth.toFixed(0);
   $("unpaidTotal").textContent = "$" + allTimeOwed.toFixed(0);
 
   // Keep the count visible in the small dashboard summary.
